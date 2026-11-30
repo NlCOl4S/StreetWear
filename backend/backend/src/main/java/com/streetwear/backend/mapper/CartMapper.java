@@ -20,7 +20,7 @@ public class CartMapper {
 
         return new CartResponseDTO(
                 cart.getId(),
-                cart.getUser().getId(),
+                cart.getUser().getCedula(),
                 items
         );
 

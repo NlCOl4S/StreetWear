@@ -4,7 +4,7 @@ import java.util.List;
 
 public record CartResponseDTO (
         Long id,
-        Long cedula,
+        String cedula,
         List<CartItemResponseDTO> items
 ){
 
