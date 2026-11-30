@@ -28,13 +28,18 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ProductVariantAlreadyExistsException.class)
-    public ResponseEntity<String> ProductVariantAlreadyExistsException(ProductVariantAlreadyExistsException e){
+    public ResponseEntity<String> handleProductVariantAlreadyExistsException(ProductVariantAlreadyExistsException e){
         return new ResponseEntity<>(e.getMessage(),HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException e) {
         return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    public ResponseEntity<String> handleUserAlreadyExistsException(UserAlreadyExistsException e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
     }
 
 }
