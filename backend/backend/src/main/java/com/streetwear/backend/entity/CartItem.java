@@ -22,9 +22,9 @@ public class CartItem {
     @JsonIgnore
     private Cart cart;
 
-    @ManyToOne
-    @JoinColumn(name = "product_id")
-    private Product product;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "product_variant_id", nullable = false)
+    private ProductVariant productVariant;
 
     @Min(1)
     @Column(nullable = false)

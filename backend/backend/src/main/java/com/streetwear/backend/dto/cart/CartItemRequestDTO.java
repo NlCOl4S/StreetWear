@@ -4,8 +4,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record CartItemRequestDTO (
-        @NotNull Long productId,
-        @Positive int quantity
+        @NotNull @Positive Long productVariantId,
+        @NotNull @Positive Integer quantity
 ){
 
 }

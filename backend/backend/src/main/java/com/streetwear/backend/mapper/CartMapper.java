@@ -13,7 +13,7 @@ public class CartMapper {
                 .stream()
                 .map(item -> new CartItemResponseDTO(
                         item.getId(),
-                        item.getProduct().getId(),
+                        item.getProductVariant().getId(),
                         item.getQuantity()
                 ))
                 .toList();

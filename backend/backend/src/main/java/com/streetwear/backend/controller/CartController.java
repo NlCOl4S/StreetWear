@@ -26,10 +26,10 @@ public class CartController {
     }
 
     @PostMapping("/{cedula}/items")
-    public ResponseEntity<CartResponseDTO> addProduct(@PathVariable String cedula, @Valid @RequestBody CartItemRequestDTO cartItemRequestDTO) {
-        Long productId = cartItemRequestDTO.productId();
+    public ResponseEntity<CartResponseDTO> addVariant(@PathVariable String cedula, @Valid @RequestBody CartItemRequestDTO cartItemRequestDTO) {
+        Long variantId = cartItemRequestDTO.productVariantId();
         int quantity = cartItemRequestDTO.quantity();
-        Cart cart = cartService.addProduct(cedula,productId,quantity);
+        Cart cart = cartService.addVariant(cedula, variantId, quantity);
 
         return ResponseEntity.ok(CartMapper.toResponseDTO(cart));
     }
