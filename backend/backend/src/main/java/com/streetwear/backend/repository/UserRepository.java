@@ -12,4 +12,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByCedula(String cedula);
     boolean existsByCedula(String cedula);
 
+    Optional<User> findByAuth0Sub(String auth0Sub);
+    boolean existsByAuth0Sub(String auth0Sub);
+
 }

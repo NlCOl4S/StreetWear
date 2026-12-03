@@ -8,6 +8,8 @@ import com.streetwear.backend.service.CartService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 
@@ -18,32 +20,30 @@ public class CartController {
 
     private final CartService cartService;
 
-    @GetMapping("/{cedula}")
-    public ResponseEntity<CartResponseDTO> getCart(@PathVariable String cedula) {
-        Cart cart =  cartService.getCart(cedula);
+    @GetMapping("/me")
+    public ResponseEntity<CartResponseDTO> getCart(@AuthenticationPrincipal Jwt jwt) {
+        Cart cart = cartService.getCart(jwt.getSubject());
 
         return ResponseEntity.ok(CartMapper.toResponseDTO(cart));
     }
 
-    @PostMapping("/{cedula}/items")
-    public ResponseEntity<CartResponseDTO> addVariant(@PathVariable String cedula, @Valid @RequestBody CartItemRequestDTO cartItemRequestDTO) {
-        Long variantId = cartItemRequestDTO.productVariantId();
-        int quantity = cartItemRequestDTO.quantity();
-        Cart cart = cartService.addVariant(cedula, variantId, quantity);
+    @PostMapping("/items")
+    public ResponseEntity<CartResponseDTO> addVariant(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody CartItemRequestDTO cartItemRequestDTO) {
+        Cart cart = cartService.addVariant(jwt.getSubject(), cartItemRequestDTO.productVariantId(), cartItemRequestDTO.quantity());
 
         return ResponseEntity.ok(CartMapper.toResponseDTO(cart));
     }
 
-    @DeleteMapping("/{cedula}/items/{itemId}")
-    public ResponseEntity<CartResponseDTO> removeItem(@PathVariable String cedula, @PathVariable Long itemId) {
-        Cart cart = cartService.removeItem(cedula, itemId);
+    @DeleteMapping("/items/{itemId}")
+    public ResponseEntity<CartResponseDTO> removeItem(@AuthenticationPrincipal Jwt jwt, @PathVariable Long itemId) {
+        Cart cart = cartService.removeItem(jwt.getSubject(), itemId);
 
         return ResponseEntity.ok(CartMapper.toResponseDTO(cart));
     }
 
-    @GetMapping("/{cedula}/total")
-    public ResponseEntity<BigDecimal> getTotal(@PathVariable String cedula) {
-        BigDecimal total =  cartService.calculateTotal(cedula);
+    @GetMapping("/total")
+    public ResponseEntity<BigDecimal> getTotal(@AuthenticationPrincipal Jwt jwt) {
+        BigDecimal total =  cartService.calculateTotal(jwt.getSubject());
 
         return ResponseEntity.ok(total);
     }

@@ -8,5 +8,6 @@ import java.util.Optional;
 @Repository
 
 public interface CartRepository extends JpaRepository<Cart, Long> {
-    Optional<Cart> findByUserCedula(String cedula);
+    Optional<Cart> findByUserAuth0Sub(String auth0Sub);
+
 }

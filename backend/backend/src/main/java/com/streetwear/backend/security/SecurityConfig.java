@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.authority.mapping.GrantedAuthoritiesMapper;
@@ -25,7 +26,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable())
+                .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
 
                         .requestMatchers(
@@ -42,8 +43,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/productvariants/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/productvariants/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/productvariants/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST,"/users/**").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/users/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/users/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/users/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/users").authenticated()
                         .requestMatchers("/cart/**").hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated()
                 )

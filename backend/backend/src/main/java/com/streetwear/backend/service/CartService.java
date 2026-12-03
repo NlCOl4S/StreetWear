@@ -21,11 +21,11 @@ public class CartService {
     private final ProductVariantRepository productVariantRepository;
     private final UserRepository userRepository;
 
-    private Cart getOrCreateCart(String cedula) {
-        return cartRepository.findByUserCedula(cedula)
+    private Cart getOrCreateCart(String auth0Sub) {
+        return cartRepository.findByUserAuth0Sub(auth0Sub)
                 .orElseGet(() -> {
-                    User user = userRepository.findByCedula(cedula)
-                            .orElseThrow(() -> new UserNotFoundException(cedula));
+                    User user = userRepository.findByAuth0Sub(auth0Sub)
+                            .orElseThrow(() -> new UserNotFoundException(auth0Sub));
                     Cart newCart = new Cart();
                     newCart.setUser(user);
                     return cartRepository.save(newCart);
@@ -44,9 +44,9 @@ public class CartService {
     }
 
     @Transactional
-    public Cart addVariant(String cedula, Long variantId, int quantity) {
+    public Cart addVariant(String auth0Sub, Long variantId, int quantity) {
 
-        Cart cart = getOrCreateCart(cedula);
+        Cart cart = getOrCreateCart(auth0Sub);
 
         ProductVariant productVariant = productVariantRepository.findById(variantId)
                 .orElseThrow(() -> new ProductVariantNotFoundException(variantId));
@@ -84,15 +84,15 @@ public class CartService {
         return cartRepository.save(cart);
     }
 
-    public Cart getCart(String cedula) {
+    public Cart getCart(String auth0Sub) {
 
-        return getOrCreateCart(cedula);
+        return getOrCreateCart(auth0Sub);
 
     }
 
     @Transactional
-    public Cart removeItem(String cedula, Long itemId) {
-        Cart cart = getOrCreateCart(cedula);
+    public Cart removeItem(String auth0Sub, Long itemId) {
+        Cart cart = getOrCreateCart(auth0Sub);
         boolean removed = cart.getItems().removeIf(i -> Objects.equals(i.getId(), itemId));
         if (!removed) {
             throw new CartItemNotFoundException(itemId);
@@ -100,8 +100,8 @@ public class CartService {
         return cartRepository.save(cart);
     }
 
-    public BigDecimal calculateTotal(String cedula) {
-        Cart cart = getOrCreateCart(cedula);
+    public BigDecimal calculateTotal(String auth0Sub) {
+        Cart cart = getOrCreateCart(auth0Sub);
         BigDecimal total = cart.getItems().stream()
                 .map(i -> i.getProductVariant().getProduct().getPrice()
                         .multiply(BigDecimal.valueOf(i.getQuantity())))

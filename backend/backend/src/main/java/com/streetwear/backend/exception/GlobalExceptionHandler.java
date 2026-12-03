@@ -47,4 +47,9 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(Auth0AccountAlreadyLinkedException.class)
+    public ResponseEntity<String> handleAuth0AccountAlreadyLinkedException(Auth0AccountAlreadyLinkedException e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
+    }
+
 }

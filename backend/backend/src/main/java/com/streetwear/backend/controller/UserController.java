@@ -8,6 +8,8 @@ import com.streetwear.backend.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import lombok.AllArgsConstructor;
 
@@ -25,13 +27,27 @@ public class UserController {
         return ResponseEntity.ok(UserMapper.toResponseDTO(user));
 
     }
-    @PostMapping
-    public ResponseEntity<UserResponseDTO> addUser(@Valid @RequestBody UserRequestDTO userRequestDTO) {
-       User user = UserMapper.toEntity(userRequestDTO);
-       User savedUser = userService.addUser(user);
-       UserResponseDTO userResponseDTO = UserMapper.toResponseDTO(savedUser);
 
-       return new ResponseEntity<>(userResponseDTO, HttpStatus.CREATED);
+    @GetMapping("/me")
+    public ResponseEntity<UserResponseDTO> getUserByAuth0Sub(@AuthenticationPrincipal Jwt jwt) {
+
+        String auth0Sub = jwt.getSubject();
+
+        User user = userService.getUserByAuth0Sub(auth0Sub);
+        return ResponseEntity.ok(UserMapper.toResponseDTO(user));
+
+    }
+
+    @PostMapping
+    public ResponseEntity<UserResponseDTO> addUser(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody UserRequestDTO userRequestDTO) {
+
+        String auth0Sub = jwt.getSubject();
+
+        User user = UserMapper.toEntity(userRequestDTO);
+        User savedUser = userService.addUser(user, auth0Sub);
+        UserResponseDTO userResponseDTO = UserMapper.toResponseDTO(savedUser);
+
+        return new ResponseEntity<>(userResponseDTO, HttpStatus.CREATED);
 
     }
 }
