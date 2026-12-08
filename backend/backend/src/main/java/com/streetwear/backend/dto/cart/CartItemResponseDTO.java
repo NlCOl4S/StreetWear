@@ -1,8 +1,15 @@
 package com.streetwear.backend.dto.cart;
 
-public record CartItemResponseDTO (
+import java.math.BigDecimal;
+
+public record CartItemResponseDTO(
         Long id,
         Long productVariantId,
-        int quantity
-){
+        String productName,
+        String color,
+        String size,
+        BigDecimal price,
+        int quantity,
+        BigDecimal subtotal
+) {
 }
