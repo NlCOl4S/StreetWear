@@ -38,6 +38,10 @@ async function logout() {
     });
 }
 
+async function getAccessToken() {
+    return await auth0Client.getTokenSilently();
+}
+
 async function updateUI() {
     const userIcon = document.getElementById("icono-usuario");
     if (!userIcon) return;

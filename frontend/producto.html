@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto | StreetWear</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="menu">
+            <a href="camisetas.html">Camisetas</a>
+            <a href="pantalones.html">Pantalones</a>
+            <a href="buzos.html">Buzos</a>
+            <a href="chaquetas.html">Chaquetas</a>
+        </nav>
+
+        <h1><a href="index.html">StreetWear Clothing</a></h1>
+
+        <div class="iconos">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <main class="detalle-producto">
+        <a href="camisetas.html">← Volver a camisetas</a>
+
+        <div class="detalle-producto-contenido">
+            <img id="imagen-producto" src="img/camisetanegra.jpg" alt="Camiseta boxy fit">
+
+            <div class="detalle-producto-info">
+                <h2>Camiseta boxy fit</h2>
+                <p class="precio">$80.000</p>
+                <p>Selecciona el color y la talla que deseas.</p>
+
+                <label for="color-camiseta">Color:</label>
+                <select id="color-camiseta">
+                    <option value="Negro">Negro</option>
+                    <option value="Blanco">Blanco</option>
+                    <option value="Beige">Beige</option>
+                </select>
+
+                <label for="talla-camiseta">Talla:</label>
+                <select id="talla-camiseta">
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                </select>
+
+                <p id="stock-camiseta">Stock: —</p>
+                <button class="btn-carrito">Añadir al carrito</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="piepagina">
+        <p>© 2026 StreetWear Clothing | Sitio web desarrollado por ???</p>
+    </footer>
+
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+    <script src="auth.js"></script>
+    <script src="products.js"></script>
+
+
+<script>
+    const parametros = new URLSearchParams(window.location.search);
+    const productId = parametros.get("id");
+    const colorInicial = parametros.get("color");
+
+    const imagenesPorColor = {
+        Negro: "img/camisetanegra.jpg",
+        Blanco: "img/camisetablanca.jpg",
+        Beige: "img/camisetabeige.jpg"
+    };
+
+    const imagenProducto = document.getElementById("imagen-producto");
+    const selectorColor = document.getElementById("color-camiseta");
+    const selectorTalla = document.getElementById("talla-camiseta");
+    const textoStock = document.getElementById("stock-camiseta");
+    const botonCarrito = document.querySelector(".btn-carrito");
+
+    if (imagenesPorColor[colorInicial]) {
+        selectorColor.value = colorInicial;
+        imagenProducto.src = imagenesPorColor[colorInicial];
+    }
+
+    async function cargarVariantes() {
+        const variantes = await getProductVariants(productId);
+
+        if (!variantes) {
+            textoStock.textContent = "No se pudo cargar el stock.";
+            return;
+        }
+
+        function obtenerVarianteSeleccionada() {
+            const colorSeleccionado = selectorColor.value;
+            const tallaSeleccionada = selectorTalla.value;
+
+            return variantes.find(variant =>
+                variant.color === colorSeleccionado &&
+                variant.size === tallaSeleccionada
+            );
+        }
+
+        function actualizarStock() {
+            const variante = obtenerVarianteSeleccionada();
+
+            textoStock.textContent = variante
+                ? `Stock: ${variante.stock}`
+                : "Combinación no disponible";
+        }
+
+        selectorColor.addEventListener("change", () => {
+            imagenProducto.src = imagenesPorColor[selectorColor.value];
+            actualizarStock();
+        });
+
+        selectorTalla.addEventListener("change", actualizarStock);
+
+        botonCarrito.addEventListener("click", async () => {
+            const variante = obtenerVarianteSeleccionada();
+
+            if (!variante) {
+                alert("La combinación seleccionada no está disponible.");
+                return;
+            }
+
+            if (!(await auth0Client.isAuthenticated())) {
+                await login();
+                return;
+            }
+
+            try {
+                const token = await getAccessToken();
+
+                const response = await fetch("http://localhost:8620/cart/items", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        productVariantId: variante.id,
+                        quantity: 1
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("No se pudo añadir el producto al carrito.");
+                }
+
+                alert("Producto añadido al carrito.");
+            } catch (error) {
+                console.error(error);
+                alert("Ocurrió un error al añadir el producto al carrito.");
+            }
+        });
+
+        actualizarStock();
+    }
+
+    cargarVariantes();
+</script>
+</body>
+</html>
