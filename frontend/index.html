@@ -1,60 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-    <meta charset="UTF-8">
-    
     <title>StreetWear Clothing</title>
 
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
 
-<body>
-
+  <body>
     <header>
-    
-        <nav class="menu">
-            <a href="camisetas.html">Camisetas</a>
-            <a href="pantalones.html">Pantalones</a>
-            <a href="buzos.html">Buzos</a>
-            <a href="chaquetas.html">Chaquetas</a>
-        </nav>
+      <nav class="menu">
+        <a href="camisetas.html">Camisetas</a>
+        <a href="pantalones.html">Pantalones</a>
+        <a href="buzos.html">Buzos</a>
+        <a href="chaquetas.html">Chaquetas</a>
+      </nav>
 
-        <h1><a href="index.html">StreetWear Clothing</a></h1>
+      <h1><a href="index.html">StreetWear Clothing</a></h1>
 
-        <div class="iconos">
-            <i class="fas fa-search"></i>
-            <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
-            <i class="fas fa-shopping-bag"></i>
-        </div>
+      <div class="iconos">
+        <i class="fas fa-search"></i>
+        <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
+        <button
+          id="icono-carrito"
+          class="icono-carrito"
+          type="button"
+          title="Abrir carrito"
+        >
+          <i class="fas fa-shopping-bag"></i>
+        </button>
+      </div>
     </header>
 
-    <section class="fondo">
+    <section class="fondo"></section>
+
+    <section class="nosotros">
+      <div class="nosotros-texto">
+        <h2>Sobre mí</h2>
+        <p>
+          Soy estudiante de Ingeniería de Sistemas y decidí ir más allá del
+          código para crear algo tangible: una marca de ropa streetwear con
+          identidad propia.
+        </p>
+        <br />
+        <p>
+          Cada prenda nace de mis gustos, de lo que escucho, lo que vivo y lo
+          que me representa. No busco seguir tendencias, sino crear un estilo
+          propio con el que otros también puedan identificarse.
+        </p>
+        <br />
+        <p>
+          StreetWear Clothing es un proyecto en el que reúno creatividad, código
+          y calle.
+        </p>
+        <br />
+        <p class="frase">"Del teclado a la calle."</p>
+      </div>
+      <div class="nosotros-imagen">
+        <img src="img/aboutus.jpg" alt="Sobre mí" />
+      </div>
     </section>
 
-   <section class="nosotros">
-    <div class="nosotros-texto">
-        <h2>Sobre mí</h2>
-        <p>Soy estudiante de Ingeniería de Sistemas y decidí ir más allá del código para crear algo tangible: una marca de ropa streetwear con identidad propia.</p>
-        <br>
-        <p>Cada prenda nace de mis gustos, de lo que escucho, lo que vivo y lo que me representa. No busco seguir tendencias, sino crear un estilo propio con el que otros también puedan identificarse.</p>
-        <br>
-        <p>StreetWear Clothing es un proyecto en el que reúno creatividad, código y calle.</p>
-        <br>
-        <p class="frase">"Del teclado a la calle."</p>
-    </div>
-    <div class="nosotros-imagen">
-        <img src="img/aboutus.jpg" alt="Sobre mí">
-    </div>
-</section>
-
     <footer class="piepagina">
-        <p>© 2026 StreetWear Clothing | Sitio web desarrollado por ???</p>
+      <p>© 2026 StreetWear Clothing | Sitio web desarrollado por ???</p>
     </footer>
 
-        <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
-        <script src="auth.js"></script>
-
-</body>
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+    <script src="auth.js"></script>
+  </body>
 </html>

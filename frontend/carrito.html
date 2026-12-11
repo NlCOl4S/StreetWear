@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi carrito | StreetWear</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <header>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+      </nav>
+
+      <h1><a href="index.html">STREETWEAR</a></h1>
+
+      <div class="iconos">
+        <i class="fas fa-search"></i>
+        <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
+        <button
+          id="icono-carrito"
+          class="icono-carrito"
+          type="button"
+          title="Abrir carrito"
+        >
+          <i class="fas fa-shopping-bag"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="carrito">
+      <h2>MI CARRITO</h2>
+
+      <section id="carrito-productos">
+        <p>Cargando carrito...</p>
+      </section>
+
+      <hr class="carrito-separador" />
+
+      <div class="carrito-acciones">
+        <a class="btn-seguir-comprando" href="camisetas.html">
+          Seguir comprando
+        </a>
+
+        <section class="carrito-resumen">
+          <h3>Resumen de compra</h3>
+          <p>Total: <span id="carrito-total">$0</span></p>
+          <button id="btn-comprar" type="button">Finalizar compra</button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="piepagina">
+      <p>© 2026 StreetWear. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+    <script src="auth.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+  </body>
+</html>

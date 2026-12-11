@@ -1,86 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-
-<body>
-
+  <body>
     <header>
+      <nav class="menu">
+        <a href="camisetas.html">Camisetas</a>
+        <a href="pantalones.html">Pantalones</a>
+        <a href="buzos.html">Buzos</a>
+        <a href="chaquetas.html">Chaquetas</a>
+      </nav>
 
-        <nav class="menu">
-            <a href="camisetas.html">Camisetas</a>
-            <a href="pantalones.html">Pantalones</a>
-            <a href="buzos.html">Buzos</a>
-            <a href="chaquetas.html">Chaquetas</a>
-        </nav>
+      <h1><a href="index.html">StreetWear Clothing</a></h1>
 
-        <h1><a href="index.html">StreetWear Clothing</a></h1>
+      <div class="iconos">
+        <i class="fas fa-search"></i>
 
-        <div class="iconos">
-            <i class="fas fa-search"></i>
-            <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
-            <i class="fas fa-shopping-bag"></i>
-        </div>
+        <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
+
+        <button
+          id="icono-carrito"
+          class="icono-carrito"
+          type="button"
+          title="Abrir carrito"
+        >
+          <i class="fas fa-shopping-bag"></i>
+        </button>
+      </div>
     </header>
 
     <section class="camisetas">
+      <h2>CAMISETAS</h2>
+      <hr />
 
-        <h2>CAMISETAS</h2>
-        <hr>
+      <div class="camisetas-texto">
+        <div class="valor">
+          <a href="producto.html?id=39&color=Negro">
+            <img src="img/camisetanegra.jpg" alt="Camiseta boxy fit negra" />
+          </a>
 
- <div class="camisetas-texto">
+          <h3>
+            <a href="producto.html?id=39&color=Negro"
+              >Camiseta boxy fit negra</a
+            >
+          </h3>
 
-    <div class="valor">
-        <a href="producto.html?id=39&color=Negro">
-            <img src="img/camisetanegra.jpg" alt="Camiseta boxy fit negra">
-        </a>
+          <p class="precio">$80.000</p>
+        </div>
 
-        <h3>
-            <a href="producto.html?id=39&color=Negro">Camiseta boxy fit negra</a>
-        </h3>
+        <div class="valor">
+          <a href="producto.html?id=39&color=Blanco">
+            <img src="img/camisetablanca.jpg" alt="Camiseta boxy fit blanca" />
+          </a>
 
-        <p class="precio">$80.000</p>
-    </div>
+          <h3>
+            <a href="producto.html?id=39&color=Blanco"
+              >Camiseta boxy fit blanca</a
+            >
+          </h3>
 
-    <div class="valor">
-        <a href="producto.html?id=39&color=Blanco">
-            <img src="img/camisetablanca.jpg" alt="Camiseta boxy fit blanca">
-        </a>
+          <p class="precio">$80.000</p>
+        </div>
 
-        <h3>
-            <a href="producto.html?id=39&color=Blanco">Camiseta boxy fit blanca</a>
-        </h3>
+        <div class="valor">
+          <a href="producto.html?id=39&color=Beige">
+            <img src="img/camisetabeige.jpg" alt="Camiseta boxy fit beige" />
+          </a>
 
-        <p class="precio">$80.000</p>
-    </div>
+          <h3>
+            <a href="producto.html?id=39&color=Beige"
+              >Camiseta boxy fit beige</a
+            >
+          </h3>
 
-    <div class="valor">
-        <a href="producto.html?id=39&color=Beige">
-            <img src="img/camisetabeige.jpg" alt="Camiseta boxy fit beige">
-        </a>
-
-        <h3>
-            <a href="producto.html?id=39&color=Beige">Camiseta boxy fit beige</a>
-        </h3>
-
-        <p class="precio">$80.000</p>
-    </div>
-
-</div>
-
+          <p class="precio">$80.000</p>
+        </div>
+      </div>
     </section>
 
     <footer class="piepagina">
-        <p>© 2026 StreetWear Clothing | Sitio web desarrollado por ???</p>
+      <p>© 2026 StreetWear Clothing | Sitio web desarrollado por ???</p>
     </footer>
 
     <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
     <script src="auth.js"></script>
     <script src="products.js"></script>
-
-</body>
+  </body>
 </html>
