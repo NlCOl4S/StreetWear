@@ -111,5 +111,27 @@ public class CartService {
         return total;
     }
 
+    @Transactional
+    public Cart updateItemQuantity(String auth0Sub, Long itemId, int quantity) {
+
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than zero");
+        }
+
+        Cart cart = getOrCreateCart(auth0Sub);
+
+        CartItem item = cart.getItems().stream()
+                .filter(i -> Objects.equals(i.getId(), itemId))
+                .findFirst()
+                .orElseThrow(() -> new CartItemNotFoundException(itemId));
+
+        ProductVariant variant = item.getProductVariant();
+
+        validateAvailableStock(variant, quantity);
+
+        item.setQuantity(quantity);
+
+        return cartRepository.save(cart);
+    }
 
 }

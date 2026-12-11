@@ -47,4 +47,12 @@ public class CartController {
 
         return ResponseEntity.ok(total);
     }
+
+    @PatchMapping("/items/{itemId}")
+    public ResponseEntity<CartResponseDTO> updateItemQuantity(@AuthenticationPrincipal Jwt jwt, @PathVariable Long itemId, @RequestParam int quantity) {
+        Cart cart = cartService.updateItemQuantity(jwt.getSubject(), itemId, quantity);
+
+        return ResponseEntity.ok(CartMapper.toResponseDTO(cart));
+    }
+
 }
