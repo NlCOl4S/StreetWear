@@ -8,6 +8,7 @@ function mostrarCarrito(cart) {
 
   if (items.length === 0) {
     const mensaje = document.createElement("p");
+    mensaje.className = "carrito-vacio";
     mensaje.textContent = "Tu carrito está vacío.";
     contenedor.appendChild(mensaje);
     totalElemento.textContent = "$0";
@@ -16,40 +17,65 @@ function mostrarCarrito(cart) {
 
   let total = 0;
 
+  const imagenesPorProducto = {
+    "Pantalón super baggy": {
+      "Azul claro": "img/pantalonclaro.jpeg",
+      Denim: "img/pantalondenim.jpeg",
+      Negro: "img/pantalonnegro.jpeg",
+    },
+    "Buzo boxy": {
+      Blanco: "img/buzoblanco.jpeg",
+      Gris: "img/buzogris.jpeg",
+      Negro: "img/buzonegro.jpeg",
+    },
+    "Chaqueta puffer": {
+      Negro: "img/chaquetapuffer.jpeg",
+    },
+    "Camiseta boxy fit": {
+      Negro: "img/camisetanegra.jpeg",
+      Blanco: "img/camisetablanca.jpeg",
+      Beige: "img/camisetabeige.jpeg",
+    },
+    "Chaqueta boxy de cuero": {
+      Negro: "img/chaquetacuero.jpeg",
+    },
+    "Chaqueta trucker denim": {
+      Denim: "img/chaquetatrucker.jpeg",
+    },
+  };
+
   items.forEach((item) => {
     const producto = document.createElement("article");
-    producto.style.display = "flex";
-    producto.style.justifyContent = "space-between";
-    producto.style.alignItems = "center";
-    producto.style.gap = "20px";
+    producto.className = "carrito-producto";
+
     const imagen = document.createElement("img");
+    imagen.className = "carrito-producto-imagen";
 
-    const imagenesPorColor = {
-      Negro: "img/camisetanegra.jpg",
-      Blanco: "img/camisetablanca.jpg",
-      Beige: "img/camisetabeige.jpg",
-    };
+    const imagenProducto = imagenesPorProducto[item.productName]?.[item.color];
 
-    if (item.productName === "Camiseta boxy fit") {
-      imagen.src = imagenesPorColor[item.color];
-      imagen.alt = `Camiseta boxy fit ${item.color}`;
-      imagen.style.width = "160px";
-      imagen.style.height = "160px";
-      imagen.style.objectFit = "cover";
-      imagen.style.display = "block";
+    if (imagenProducto) {
+      imagen.src = imagenProducto;
+      imagen.alt = `${item.productName} ${item.color}`;
     }
 
+    const detalles = document.createElement("div");
+    detalles.className = "carrito-producto-detalles";
+
     const nombre = document.createElement("h3");
-    const detalle = document.createElement("p");
+    nombre.className = "carrito-producto-nombre";
+    nombre.textContent = item.productName;
+
+    const descripcion = document.createElement("p");
+    descripcion.className = "carrito-producto-descripcion";
+    descripcion.textContent = `Color: ${item.color} | Talla: ${item.size}`;
 
     const cantidad = document.createElement("div");
-    cantidad.style.display = "flex";
-    cantidad.style.alignItems = "center";
-    cantidad.style.gap = "12px";
+    cantidad.className = "carrito-cantidad";
 
     const botonRestar = document.createElement("button");
     botonRestar.textContent = "−";
     botonRestar.type = "button";
+    botonRestar.setAttribute("aria-label", "Reducir cantidad");
 
     const numeroCantidad = document.createElement("span");
     numeroCantidad.textContent = item.quantity;
@@ -57,11 +83,14 @@ function mostrarCarrito(cart) {
     const botonSumar = document.createElement("button");
     botonSumar.textContent = "+";
     botonSumar.type = "button";
-
-    botonRestar.disabled = item.quantity <= 1;
+    botonSumar.setAttribute("aria-label", "Aumentar cantidad");
 
     botonRestar.addEventListener("click", async () => {
-      await actualizarCantidad(item.id, item.quantity - 1);
+      if (item.quantity === 1) {
+        await eliminarItem(item.id);
+      } else {
+        await actualizarCantidad(item.id, item.quantity - 1);
+      }
     });
 
     botonSumar.addEventListener("click", async () => {
@@ -70,14 +99,11 @@ function mostrarCarrito(cart) {
 
     cantidad.append(botonRestar, numeroCantidad, botonSumar);
 
-    const subtotal = document.createElement("p");
-
-    nombre.textContent = item.productName;
-    detalle.textContent = `Color: ${item.color} | Talla: ${item.size}`;
-
     const subtotalNumerico = Number(item.subtotal);
     total += subtotalNumerico;
 
+    const subtotal = document.createElement("p");
+    subtotal.className = "carrito-producto-subtotal";
     subtotal.textContent = `Subtotal: ${subtotalNumerico.toLocaleString(
       "es-CO",
       {
@@ -88,27 +114,22 @@ function mostrarCarrito(cart) {
     )}`;
 
     const botonEliminar = document.createElement("button");
-    botonEliminar.textContent = "Eliminar";
+    botonEliminar.className = "carrito-eliminar";
+    botonEliminar.textContent = "Eliminar artículo";
     botonEliminar.type = "button";
 
     botonEliminar.addEventListener("click", async () => {
       await eliminarItem(item.id);
     });
 
-    const detalles = document.createElement("div");
+    detalles.append(nombre, descripcion, cantidad, subtotal, botonEliminar);
 
-    detalles.append(nombre, detalle, cantidad, subtotal, botonEliminar);
-
-    if (imagen.src) {
-      imagen.style.width = "160px";
-      imagen.style.height = "160px";
-      imagen.style.objectFit = "cover";
-      imagen.style.flexShrink = "0";
-
-      producto.append(detalles, imagen);
+    if (imagenProducto) {
+      producto.append(imagen, detalles);
     } else {
       producto.appendChild(detalles);
     }
+
     contenedor.appendChild(producto);
   });
 
@@ -138,7 +159,6 @@ async function actualizarCantidad(itemId, nuevaCantidad) {
     }
 
     const cart = await response.json();
-
     mostrarCarrito(cart);
   } catch (error) {
     console.error("Error al actualizar la cantidad:", error);

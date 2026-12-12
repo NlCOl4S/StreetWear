@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -42,24 +42,54 @@
 
       <div class="pantalones-texto">
         <div class="valor">
-          <img src="img/pantalonclaro.jpg" />
-          <h3>Pantalon claro</h3>
+          <a href="producto.html?id=36&color=Azul%20claro">
+            <img
+              src="img/pantalonclaro.jpeg"
+              alt="Pantalón super baggy azul claro"
+            />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=36&color=Azul%20claro">
+              Pantalón super baggy azul claro
+            </a>
+          </h3>
+
           <p class="precio">$120.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
 
         <div class="valor">
-          <img src="img/pantalondenim.jpg" />
-          <h3>Pantalon denim</h3>
+          <a href="producto.html?id=36&color=Denim">
+            <img
+              src="img/pantalondenim.jpeg"
+              alt="Pantalón super baggy denim"
+            />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=36&color=Denim">
+              Pantalón super baggy denim
+            </a>
+          </h3>
+
           <p class="precio">$150.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
 
         <div class="valor">
-          <img src="img/pantalonnegro.jpg" />
-          <h3>Pantalon negro</h3>
+          <a href="producto.html?id=36&color=Negro">
+            <img
+              src="img/pantalonnegro.jpeg"
+              alt="Pantalón super baggy negro"
+            />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=36&color=Negro">
+              Pantalón super baggy negro
+            </a>
+          </h3>
+
           <p class="precio">$135.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
       </div>
     </section>
@@ -69,6 +99,22 @@
     </footer>
 
     <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
-    <script src="auth.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+      document.querySelectorAll(".valor img").forEach((imagen) => {
+        function mostrarImagen() {
+          imagen.classList.add("cargada");
+        }
+
+        if (imagen.complete) {
+          mostrarImagen();
+        } else {
+          imagen.addEventListener("load", mostrarImagen, { once: true });
+          imagen.addEventListener("error", mostrarImagen, { once: true });
+        }
+      });
+    </script>
   </body>
 </html>

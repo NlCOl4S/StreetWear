@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Detalle del producto | StreetWear</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -37,36 +37,54 @@
     </header>
 
     <main class="detalle-producto">
-      <a href="camisetas.html">← Volver a camisetas</a>
+      <a href="camisetas.html" id="volver-categoria" class="btn-volver">
+        <i class="fas fa-arrow-left"></i>
+        Volver a la tienda
+      </a>
 
-      <div class="detalle-producto-contenido">
-        <img
-          id="imagen-producto"
-          src="img/camisetanegra.jpg"
-          alt="Camiseta boxy fit"
-        />
+      <div class="detalle-producto-contenido" id="contenido-producto" hidden>
+        <div class="detalle-producto-imagen">
+          <img id="imagen-producto" src="" alt="" hidden />
+        </div>
 
         <div class="detalle-producto-info">
-          <h2>Camiseta boxy fit</h2>
-          <p class="precio">$80.000</p>
-          <p>Selecciona el color y la talla que deseas.</p>
+          <p class="detalle-etiqueta">STREETWEAR COLLECTION</p>
 
-          <label for="color-camiseta">Color:</label>
-          <select id="color-camiseta">
-            <option value="Negro">Negro</option>
-            <option value="Blanco">Blanco</option>
-            <option value="Beige">Beige</option>
-          </select>
+          <h2 id="titulo-producto"></h2>
 
-          <label for="talla-camiseta">Talla:</label>
-          <select id="talla-camiseta">
-            <option value="S">S</option>
-            <option value="M">M</option>
-            <option value="L">L</option>
-          </select>
+          <p class="precio"></p>
 
-          <p id="stock-camiseta">Stock: —</p>
-          <button class="btn-carrito">Añadir al carrito</button>
+          <div class="detalle-separador"></div>
+
+          <p class="detalle-descripcion">
+            Selecciona el color y la talla que deseas para añadir este producto
+            a tu carrito.
+          </p>
+
+          <div class="detalle-selector">
+            <label for="color-camiseta">Color</label>
+            <select id="color-camiseta">
+              <option value="Negro">Negro</option>
+              <option value="Blanco">Blanco</option>
+              <option value="Beige">Beige</option>
+            </select>
+          </div>
+
+          <div class="detalle-selector">
+            <label for="talla-camiseta">Talla</label>
+            <select id="talla-camiseta">
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+
+          <p id="stock-camiseta" class="detalle-stock">Stock: —</p>
+
+          <button class="btn-carrito" type="button">
+            <i class="fas fa-shopping-bag"></i>
+            AÑADIR AL CARRITO
+          </button>
         </div>
       </div>
     </main>
@@ -76,37 +94,170 @@
     </footer>
 
     <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
-    <script src="auth.js"></script>
-    <script src="products.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/header.js"></script>
 
     <script>
       const parametros = new URLSearchParams(window.location.search);
       const productId = parametros.get("id");
       const colorInicial = parametros.get("color");
 
-      const imagenesPorColor = {
-        Negro: "img/camisetanegra.jpg",
-        Blanco: "img/camisetablanca.jpg",
-        Beige: "img/camisetabeige.jpg",
+      const paginaOrigen = document.referrer;
+
+      const categorias = [
+        "camisetas.html",
+        "pantalones.html",
+        "buzos.html",
+        "chaquetas.html",
+      ];
+
+      const categoriaDetectada = categorias.find((pagina) =>
+        paginaOrigen.includes(pagina),
+      );
+
+      if (categoriaDetectada) {
+        sessionStorage.setItem("categoriaOrigen", categoriaDetectada);
+      }
+
+      const enlaceVolver = document.getElementById("volver-categoria");
+      const categoriaGuardada = sessionStorage.getItem("categoriaOrigen");
+      const categoriaFinal =
+        categoriaDetectada || categoriaGuardada || "camisetas.html";
+
+      if (enlaceVolver) {
+        enlaceVolver.href = categoriaFinal;
+      }
+
+      const imagenesPorProductoYColor = {
+        36: {
+          "Azul claro": "img/pantalonclaro.jpeg",
+          Denim: "img/pantalondenim.jpeg",
+          Negro: "img/pantalonnegro.jpeg",
+        },
+        37: {
+          Blanco: "img/buzoblanco.jpeg",
+          Gris: "img/buzogris.jpeg",
+          Negro: "img/buzonegro.jpeg",
+        },
+        38: {
+          Negro: "img/chaquetapuffer.jpeg",
+        },
+        39: {
+          Negro: "img/camisetanegra.jpeg",
+          Blanco: "img/camisetablanca.jpeg",
+          Beige: "img/camisetabeige.jpeg",
+        },
+        40: {
+          Negro: "img/chaquetacuero.jpeg",
+        },
+        41: {
+          Denim: "img/chaquetatrucker.jpeg",
+        },
       };
 
+      const tituloProducto = document.getElementById("titulo-producto");
+      const precioProducto = document.querySelector(
+        ".detalle-producto-info .precio",
+      );
       const imagenProducto = document.getElementById("imagen-producto");
       const selectorColor = document.getElementById("color-camiseta");
       const selectorTalla = document.getElementById("talla-camiseta");
       const textoStock = document.getElementById("stock-camiseta");
       const botonCarrito = document.querySelector(".btn-carrito");
+      const contenidoProducto = document.getElementById("contenido-producto");
 
-      if (imagenesPorColor[colorInicial]) {
-        selectorColor.value = colorInicial;
-        imagenProducto.src = imagenesPorColor[colorInicial];
+      function obtenerImagen(idProd, color) {
+        return imagenesPorProductoYColor[String(idProd)]?.[color] || "";
+      }
+
+      function formatearPrecio(valor) {
+        if (valor === undefined || valor === null) return null;
+        const numero = Number(valor);
+        if (Number.isNaN(numero)) return String(valor);
+        return `$${numero.toLocaleString("es-CO")}`;
+      }
+
+      async function cargarDatosProducto() {
+        if (!productId || typeof getProducts !== "function") return;
+
+        const productos = await getProducts();
+        if (!Array.isArray(productos)) return;
+
+        const productoActual = productos.find(
+          (item) => String(item.id) === String(productId),
+        );
+
+        if (productoActual) {
+          if (
+            tituloProducto &&
+            (productoActual.name || productoActual.nombre)
+          ) {
+            tituloProducto.textContent =
+              productoActual.name || productoActual.nombre;
+          }
+          if (
+            precioProducto &&
+            (productoActual.price !== undefined ||
+              productoActual.precio !== undefined)
+          ) {
+            const precioRaw =
+              productoActual.price !== undefined
+                ? productoActual.price
+                : productoActual.precio;
+            const precioFormateado = formatearPrecio(precioRaw);
+            if (precioFormateado) {
+              precioProducto.textContent = precioFormateado;
+            }
+          }
+        }
       }
 
       async function cargarVariantes() {
+        await cargarDatosProducto();
+
         const variantes = await getProductVariants(productId);
 
-        if (!variantes) {
+        if (!variantes || !Array.isArray(variantes) || variantes.length === 0) {
           textoStock.textContent = "No se pudo cargar el stock.";
           return;
+        }
+
+        // Poblar colores únicos disponibles en las variantes del producto
+        const coloresDisponibles = [
+          ...new Set(variantes.map((variant) => variant.color).filter(Boolean)),
+        ];
+
+        if (coloresDisponibles.length > 0) {
+          selectorColor.innerHTML = "";
+          coloresDisponibles.forEach((color) => {
+            const option = document.createElement("option");
+            option.value = color;
+            option.textContent = color;
+            selectorColor.appendChild(option);
+          });
+
+          const colorAUsar =
+            colorInicial && coloresDisponibles.includes(colorInicial)
+              ? colorInicial
+              : coloresDisponibles[0];
+
+          selectorColor.value = colorAUsar;
+          const imagenInicial = obtenerImagen(productId, colorAUsar);
+          const precargaInicial = new Image();
+
+          precargaInicial.onload = () => {
+            imagenProducto.src = imagenInicial;
+            imagenProducto.hidden = false;
+            imagenProducto.classList.add("cargada");
+            contenidoProducto.hidden = false;
+          };
+
+          precargaInicial.onerror = () => {
+            console.error("No se pudo cargar la imagen:", imagenInicial);
+            contenidoProducto.hidden = false;
+          };
+          precargaInicial.src = imagenInicial;
         }
 
         function obtenerVarianteSeleccionada() {
@@ -129,8 +280,19 @@
         }
 
         selectorColor.addEventListener("change", () => {
-          imagenProducto.src = imagenesPorColor[selectorColor.value];
-          actualizarStock();
+          const nuevaImagen = obtenerImagen(productId, selectorColor.value);
+          const precarga = new Image();
+
+          precarga.onload = () => {
+            imagenProducto.src = precarga.src;
+            actualizarStock();
+          };
+
+          precarga.onerror = () => {
+            console.error("Error al cargar:", nuevaImagen);
+          };
+
+          precarga.src = nuevaImagen;
         });
 
         selectorTalla.addEventListener("change", actualizarStock);

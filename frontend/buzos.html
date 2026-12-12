@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -44,24 +44,39 @@
 
       <div class="buzos-texto">
         <div class="valor">
-          <img src="img/buzonegro.jpg" />
-          <h3>Buzo boxy negro</h3>
+          <a href="producto.html?id=37&color=Negro">
+            <img src="img/buzonegro.jpeg" alt="Buzo boxy negro" />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=37&color=Negro"> Buzo boxy negro </a>
+          </h3>
+
           <p class="precio">$150.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
 
         <div class="valor">
-          <img src="img/buzogris.jpg" />
-          <h3>Buzo boxy gris</h3>
+          <a href="producto.html?id=37&color=Gris">
+            <img src="img/buzogris.jpeg" alt="Buzo boxy gris" />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=37&color=Gris"> Buzo boxy gris </a>
+          </h3>
+
           <p class="precio">$150.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
 
         <div class="valor">
-          <img src="img/buzoblanco.jpg" />
-          <h3>Buzo boxy blanco</h3>
+          <a href="producto.html?id=37&color=Blanco">
+            <img src="img/buzoblanco.jpeg" alt="Buzo boxy blanco" />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=37&color=Blanco"> Buzo boxy blanco </a>
+          </h3>
+
           <p class="precio">$150.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
       </div>
     </section>
@@ -71,6 +86,22 @@
     </footer>
 
     <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
-    <script src="auth.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+      document.querySelectorAll(".valor img").forEach((imagen) => {
+        function mostrarImagen() {
+          imagen.classList.add("cargada");
+        }
+
+        if (imagen.complete) {
+          mostrarImagen();
+        } else {
+          imagen.addEventListener("load", mostrarImagen, { once: true });
+          imagen.addEventListener("error", mostrarImagen, { once: true });
+        }
+      });
+    </script>
   </body>
 </html>

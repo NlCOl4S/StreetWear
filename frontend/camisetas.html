@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -43,7 +43,7 @@
       <div class="camisetas-texto">
         <div class="valor">
           <a href="producto.html?id=39&color=Negro">
-            <img src="img/camisetanegra.jpg" alt="Camiseta boxy fit negra" />
+            <img src="img/camisetanegra.jpeg" alt="Camiseta boxy fit negra" />
           </a>
 
           <h3>
@@ -57,7 +57,7 @@
 
         <div class="valor">
           <a href="producto.html?id=39&color=Blanco">
-            <img src="img/camisetablanca.jpg" alt="Camiseta boxy fit blanca" />
+            <img src="img/camisetablanca.jpeg" alt="Camiseta boxy fit blanca" />
           </a>
 
           <h3>
@@ -71,7 +71,7 @@
 
         <div class="valor">
           <a href="producto.html?id=39&color=Beige">
-            <img src="img/camisetabeige.jpg" alt="Camiseta boxy fit beige" />
+            <img src="img/camisetabeige.jpeg" alt="Camiseta boxy fit beige" />
           </a>
 
           <h3>
@@ -90,7 +90,23 @@
     </footer>
 
     <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
-    <script src="auth.js"></script>
-    <script src="products.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+      document.querySelectorAll(".valor img").forEach((imagen) => {
+        function mostrarImagen() {
+          imagen.classList.add("cargada");
+        }
+
+        if (imagen.complete) {
+          mostrarImagen();
+        } else {
+          imagen.addEventListener("load", mostrarImagen, { once: true });
+          imagen.addEventListener("error", mostrarImagen, { once: true });
+        }
+      });
+    </script>
   </body>
 </html>

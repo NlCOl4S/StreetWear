@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -21,8 +21,14 @@
       <h1><a href="index.html">StreetWear Clothing</a></h1>
 
       <div class="iconos">
-        <i class="fas fa-search"></i>
-
+        <button
+          id="icono-busqueda"
+          class="icono-busqueda"
+          type="button"
+          title="Buscar productos"
+        >
+          <i class="fas fa-search"></i>
+        </button>
         <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
 
         <button
@@ -42,24 +48,39 @@
 
       <div class="chaquetas-texto">
         <div class="valor">
-          <img src="img/chaquetapuffer.jpg" />
-          <h3>Chaqueta puffer negra</h3>
+          <a href="producto.html?id=38">
+            <img src="img/chaquetapuffer.jpeg" alt="Chaqueta puffer negra" />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=38">Chaqueta puffer negra</a>
+          </h3>
+
           <p class="precio">$250.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
 
         <div class="valor">
-          <img src="img/chaquetacuero.jpg" />
-          <h3>Chaqueta boxy de cuero</h3>
+          <a href="producto.html?id=40">
+            <img src="img/chaquetacuero.jpeg" alt="Chaqueta boxy de cuero" />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=40">Chaqueta boxy de cuero</a>
+          </h3>
+
           <p class="precio">$380.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
 
         <div class="valor">
-          <img src="img/chaquetatrucker.jpg" />
-          <h3>Chaqueta trucker denim</h3>
+          <a href="producto.html?id=41">
+            <img src="img/chaquetatrucker.jpeg" alt="Chaqueta trucker denim" />
+          </a>
+
+          <h3>
+            <a href="producto.html?id=41">Chaqueta trucker denim</a>
+          </h3>
+
           <p class="precio">$300.000</p>
-          <button class="btn-carrito">Añadir al carrito</button>
         </div>
       </div>
     </section>
@@ -69,6 +90,22 @@
     </footer>
 
     <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
-    <script src="auth.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+      document.querySelectorAll(".valor img").forEach((imagen) => {
+        function mostrarImagen() {
+          imagen.classList.add("cargada");
+        }
+
+        if (imagen.complete) {
+          mostrarImagen();
+        } else {
+          imagen.addEventListener("load", mostrarImagen, { once: true });
+          imagen.addEventListener("error", mostrarImagen, { once: true });
+        }
+      });
+    </script>
   </body>
 </html>
