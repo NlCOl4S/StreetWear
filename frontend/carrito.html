@@ -12,25 +12,38 @@
   </head>
 
   <body>
-<header>
-    <nav class="menu">
+    <header>
+      <nav class="menu">
         <a href="camisetas.html">Camisetas</a>
         <a href="pantalones.html">Pantalones</a>
         <a href="buzos.html">Buzos</a>
         <a href="chaquetas.html">Chaquetas</a>
-    </nav>
+      </nav>
 
-    <h1><a href="index.html">StreetWear Clothing</a></h1>
+      <h1><a href="index.html">StreetWear Clothing</a></h1>
 
-    <div class="iconos">
-        <i class="fas fa-search"></i>
+      <div class="iconos">
+        <button
+          id="icono-busqueda"
+          class="icono-busqueda"
+          type="button"
+          title="Buscar productos"
+        >
+          <i class="fas fa-search"></i>
+        </button>
+
         <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
 
-        <button id="icono-carrito" class="icono-carrito" type="button" title="Abrir carrito">
-            <i class="fas fa-shopping-bag"></i>
+        <button
+          id="icono-carrito"
+          class="icono-carrito"
+          type="button"
+          title="Abrir carrito"
+        >
+          <i class="fas fa-shopping-bag"></i>
         </button>
-    </div>
-</header>
+      </div>
+    </header>
 
     <main class="carrito">
       <h2>MI CARRITO</h2>
@@ -42,7 +55,6 @@
       <hr class="carrito-separador" />
 
       <div class="carrito-acciones">
-
         <section class="carrito-resumen">
           <h3>Resumen de compra</h3>
           <p>Total: <span id="carrito-total">$0</span></p>
@@ -60,5 +72,6 @@
     <script src="js/products.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/header.js"></script>
+    <script src="js/search.js"></script>
   </body>
 </html>

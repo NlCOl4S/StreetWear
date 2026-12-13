@@ -21,8 +21,14 @@
       <h1><a href="index.html">StreetWear Clothing</a></h1>
 
       <div class="iconos">
-        <i class="fas fa-search"></i>
-
+        <button
+          id="icono-busqueda"
+          class="icono-busqueda"
+          type="button"
+          title="Buscar productos"
+        >
+          <i class="fas fa-search"></i>
+        </button>
         <i class="fas fa-user" id="icono-usuario" title="Perfil"></i>
 
         <button
@@ -101,6 +107,7 @@
     <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/header.js"></script>
+    <script src="js/search.js"></script>
 
     <script>
       document.querySelectorAll(".valor img").forEach((imagen) => {

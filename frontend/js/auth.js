@@ -91,6 +91,12 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   if (userIcon) {
     userIcon.addEventListener("click", async () => {
+      const searchPanel = document.getElementById("search-panel");
+      const searchOverlay = document.getElementById("search-overlay");
+
+      if (searchPanel) searchPanel.hidden = true;
+      if (searchOverlay) searchOverlay.hidden = true;
+
       const isAuthenticated = await auth0Client.isAuthenticated();
 
       if (!isAuthenticated) {
