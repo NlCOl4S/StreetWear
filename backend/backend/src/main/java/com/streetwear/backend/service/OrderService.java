@@ -119,4 +119,9 @@ public class OrderService {
         return order;
 
     }
+
+    @Transactional(readOnly = true)
+    public List<Order> getMyOrders(String auth0Sub) {
+        return orderRepository.findByUserAuth0SubOrderByCreatedAtDesc(auth0Sub);
+    }
 }
