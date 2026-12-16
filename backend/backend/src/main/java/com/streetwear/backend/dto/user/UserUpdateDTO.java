@@ -2,11 +2,13 @@ package com.streetwear.backend.dto.user;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+
 import java.time.LocalDate;
 
 public record UserUpdateDTO (
         @NotBlank String nombre,
-        @NotNull LocalDate fechaNacimiento,
+        @NotNull @Past LocalDate fechaNacimiento,
         @NotBlank String apellidos,
         @NotBlank String direccion
 ){

@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Min;
 import lombok.*;
 
 @Entity
-@Table(name = "carts_items")
+@Table(name = "carts_items", uniqueConstraints = {@UniqueConstraint(columnNames = {"cart_id", "product_variant_id"})})
 @Getter
 @Setter
 @NoArgsConstructor

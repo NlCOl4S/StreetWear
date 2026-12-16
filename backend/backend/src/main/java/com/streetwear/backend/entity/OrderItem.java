@@ -3,6 +3,7 @@ package com.streetwear.backend.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -37,6 +38,7 @@ public class OrderItem {
     @Column(nullable = false)
     private String size;
 
+    @Positive
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal unitPrice;
 
@@ -44,6 +46,7 @@ public class OrderItem {
     @Column(nullable = false)
     private int quantity;
 
+    @Positive
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal subtotal;
 }

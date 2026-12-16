@@ -1,5 +1,6 @@
 package com.streetwear.backend.service;
 
+import com.streetwear.backend.dto.user.UserUpdateDTO;
 import com.streetwear.backend.entity.User;
 import com.streetwear.backend.exception.Auth0AccountAlreadyLinkedException;
 import com.streetwear.backend.exception.UserAlreadyExistsException;
@@ -45,6 +46,18 @@ public class UserService {
         return userRepository.findByAuth0Sub(auth0Sub)
                 .orElseThrow(() -> new UserNotFoundException(auth0Sub));
 
+    }
+
+    @Transactional
+    public User updateUser(String auth0Sub, UserUpdateDTO request) {
+        User user = getUserByAuth0Sub(auth0Sub);
+
+        user.setNombre(request.nombre());
+        user.setApellidos(request.apellidos());
+        user.setFechaNacimiento(request.fechaNacimiento());
+        user.setDireccion(request.direccion());
+
+        return userRepository.save(user);
     }
 
 }

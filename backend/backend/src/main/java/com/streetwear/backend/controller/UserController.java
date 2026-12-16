@@ -2,6 +2,7 @@ package com.streetwear.backend.controller;
 
 import com.streetwear.backend.dto.user.UserRequestDTO;
 import com.streetwear.backend.dto.user.UserResponseDTO;
+import com.streetwear.backend.dto.user.UserUpdateDTO;
 import com.streetwear.backend.entity.User;
 import com.streetwear.backend.mapper.UserMapper;
 import com.streetwear.backend.service.UserService;
@@ -49,5 +50,12 @@ public class UserController {
 
         return new ResponseEntity<>(userResponseDTO, HttpStatus.CREATED);
 
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<UserResponseDTO> updateUser(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody UserUpdateDTO request) {
+        User user = userService.updateUser(jwt.getSubject(), request);
+
+        return ResponseEntity.ok(UserMapper.toResponseDTO(user));
     }
 }
