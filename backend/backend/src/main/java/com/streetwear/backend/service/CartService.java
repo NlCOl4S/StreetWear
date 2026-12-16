@@ -21,11 +21,13 @@ public class CartService {
     private final ProductVariantRepository productVariantRepository;
     private final UserRepository userRepository;
 
-    private Cart getOrCreateCart(String auth0Sub) {
+
+    private Cart getOrCreateCartWithLock(String auth0Sub) {
+        User user = userRepository.findByAuth0SubWithLock(auth0Sub)
+                .orElseThrow(() -> new UserNotFoundException(auth0Sub));
+
         return cartRepository.findByUserAuth0Sub(auth0Sub)
                 .orElseGet(() -> {
-                    User user = userRepository.findByAuth0Sub(auth0Sub)
-                            .orElseThrow(() -> new UserNotFoundException(auth0Sub));
                     Cart newCart = new Cart();
                     newCart.setUser(user);
                     return cartRepository.save(newCart);
@@ -46,9 +48,9 @@ public class CartService {
     @Transactional
     public Cart addVariant(String auth0Sub, Long variantId, int quantity) {
 
-        Cart cart = getOrCreateCart(auth0Sub);
+        Cart cart = getOrCreateCartWithLock(auth0Sub);
 
-        ProductVariant productVariant = productVariantRepository.findById(variantId)
+        ProductVariant productVariant = productVariantRepository.findByIdWithLock(variantId)
                 .orElseThrow(() -> new ProductVariantNotFoundException(variantId));
 
         if (quantity <= 0) {
@@ -84,15 +86,16 @@ public class CartService {
         return cartRepository.save(cart);
     }
 
+    @Transactional
     public Cart getCart(String auth0Sub) {
 
-        return getOrCreateCart(auth0Sub);
+        return getOrCreateCartWithLock(auth0Sub);
 
     }
 
     @Transactional
     public Cart removeItem(String auth0Sub, Long itemId) {
-        Cart cart = getOrCreateCart(auth0Sub);
+        Cart cart = getOrCreateCartWithLock(auth0Sub);
         boolean removed = cart.getItems().removeIf(i -> Objects.equals(i.getId(), itemId));
         if (!removed) {
             throw new CartItemNotFoundException(itemId);
@@ -100,8 +103,9 @@ public class CartService {
         return cartRepository.save(cart);
     }
 
+    @Transactional
     public BigDecimal calculateTotal(String auth0Sub) {
-        Cart cart = getOrCreateCart(auth0Sub);
+        Cart cart = getOrCreateCartWithLock(auth0Sub);
         BigDecimal total = cart.getItems().stream()
                 .map(i -> i.getProductVariant().getProduct().getPrice()
                         .multiply(BigDecimal.valueOf(i.getQuantity())))
@@ -118,14 +122,17 @@ public class CartService {
             throw new IllegalArgumentException("Quantity must be greater than zero");
         }
 
-        Cart cart = getOrCreateCart(auth0Sub);
+        Cart cart = getOrCreateCartWithLock(auth0Sub);
 
         CartItem item = cart.getItems().stream()
                 .filter(i -> Objects.equals(i.getId(), itemId))
                 .findFirst()
                 .orElseThrow(() -> new CartItemNotFoundException(itemId));
 
-        ProductVariant variant = item.getProductVariant();
+        Long variantId = item.getProductVariant().getId();
+
+        ProductVariant variant = productVariantRepository.findByIdWithLock(variantId)
+                .orElseThrow(() -> new ProductVariantNotFoundException(variantId));
 
         validateAvailableStock(variant, quantity);
 

@@ -5,13 +5,11 @@ import com.streetwear.backend.entity.*;
 import com.streetwear.backend.enums.OrderStatus;
 import com.streetwear.backend.enums.PaymentMethod;
 import com.streetwear.backend.enums.PaymentStatus;
-import com.streetwear.backend.exception.EmptyCartException;
-import com.streetwear.backend.exception.InsufficientStockException;
-import com.streetwear.backend.exception.InvalidShippingAddressException;
-import com.streetwear.backend.exception.ProductVariantNotFoundException;
+import com.streetwear.backend.exception.*;
 import com.streetwear.backend.repository.CartRepository;
 import com.streetwear.backend.repository.OrderRepository;
 import com.streetwear.backend.repository.ProductVariantRepository;
+import com.streetwear.backend.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,11 +27,16 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final CartRepository cartRepository;
     private final ProductVariantRepository productVariantRepository;
+    private final UserRepository userRepository;
 
     @Transactional
     public Order createOrder(String auth0Sub, CheckoutRequestDTO request) {
 
-        Cart cart = cartRepository.findByUserAuth0Sub(auth0Sub).orElseThrow(EmptyCartException::new);
+        User user = userRepository.findByAuth0SubWithLock(auth0Sub)
+                .orElseThrow(() -> new UserNotFoundException(auth0Sub));
+
+        Cart cart = cartRepository.findByUserAuth0SubWithLock(auth0Sub)
+                .orElseThrow(EmptyCartException::new);
 
         if (cart.getItems().isEmpty()) {
             throw new EmptyCartException();
@@ -58,7 +61,8 @@ public class OrderService {
 
         for (CartItem cartItem : cartItems) {
 
-            ProductVariant variant = productVariantRepository.findByIdWithLock(cartItem.getProductVariant().getId()).orElseThrow(() -> new ProductVariantNotFoundException(cartItem.getProductVariant().getId()));
+            ProductVariant variant = productVariantRepository.findByIdWithLock(cartItem.getProductVariant().getId())
+                    .orElseThrow(() -> new ProductVariantNotFoundException(cartItem.getProductVariant().getId()));
 
             lockedVariants.add(variant);
         }
