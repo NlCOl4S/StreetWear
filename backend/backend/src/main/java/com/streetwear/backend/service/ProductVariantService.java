@@ -46,7 +46,7 @@ public class ProductVariantService {
 
     @Transactional
     public ProductVariant increaseStock(Long id, int stock) {
-        ProductVariant variant = productVariantRepository.findById(id)
+        ProductVariant variant = productVariantRepository.findByIdWithLock(id)
                 .orElseThrow(() -> new ProductVariantNotFoundException(id));
 
         if (stock <= 0) {
@@ -61,7 +61,7 @@ public class ProductVariantService {
 
     @Transactional
     public ProductVariant updateStock(Long id, int newStock) {
-        ProductVariant variant = productVariantRepository.findById(id)
+        ProductVariant variant = productVariantRepository.findByIdWithLock(id)
                 .orElseThrow(() -> new ProductVariantNotFoundException(id));
 
         if (newStock < 0) {
